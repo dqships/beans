@@ -14,7 +14,7 @@ export const WATCHED = [
 ];
 
 /** Branches that never get Vercel previews; verify them locally instead. */
-export const SKIPPED_PREFIXES = ["claude/", "codex/"];
+export const SKIPPED_PREFIXES = ["claude/", "codex/", "muse/"];
 
 export function decide(env = process.env, run = git) {
   const branch = env.VERCEL_GIT_COMMIT_REF ?? "";
