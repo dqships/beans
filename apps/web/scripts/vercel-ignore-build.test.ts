@@ -59,6 +59,7 @@ describe("Vercel build-skip script", () => {
   it("always skips agent branches", () => {
     expect(run({ VERCEL_GIT_COMMIT_REF: "claude/phase-5-launch", VERCEL_GIT_PREVIOUS_SHA: sha.base!, VERCEL_GIT_COMMIT_SHA: sha.web! })).toBe(0);
     expect(run({ VERCEL_GIT_COMMIT_REF: "codex/fix", VERCEL_GIT_PREVIOUS_SHA: sha.base!, VERCEL_GIT_COMMIT_SHA: sha.web! })).toBe(0);
+    expect(run({ VERCEL_GIT_COMMIT_REF: "muse/convex-1-51", VERCEL_GIT_PREVIOUS_SHA: sha.base!, VERCEL_GIT_COMMIT_SHA: sha.web! })).toBe(0);
   });
 
   it("builds when there's nothing to compare with", () => {
