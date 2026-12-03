@@ -21,11 +21,11 @@ importers:
         specifier: ^22.20.5
         version: 22.20.5
       convex:
-        specifier: 1.49.0
-        version: 1.49.0(@clerk/react@6.18.4(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react@19.3.0)
+        specifier: 1.51.1
+        version: 1.51.1(@clerk/react@6.18.4(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react@19.3.0)
       convex-test:
         specifier: ^0.0.66
-        version: 0.0.66(convex@1.49.0(@clerk/react@6.18.4(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react@19.3.0))
+        version: 0.0.66(convex@1.51.1(@clerk/react@6.18.4(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react@19.3.0))
       opentype.js:
         specifier: ^2.0.0
         version: 2.0.0
@@ -142,8 +142,8 @@ importers:
         specifier: ^2.0.1
         version: 2.0.1(next@16.4.3(@playwright/test@1.63.0)(@types/node@22.20.5)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react@19.3.0)
       convex:
-        specifier: 1.49.0
-        version: 1.49.0(@clerk/react@6.18.4(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react@19.3.0)
+        specifier: 1.51.1
+        version: 1.51.1(@clerk/react@6.18.4(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react@19.3.0)
       mcp-handler:
         specifier: 2.3.0
         version: 2.3.0(@modelcontextprotocol/server@2.4.0)(next@16.4.3(@playwright/test@1.63.0)(@types/node@22.20.5)(react-dom@19.3.0(react@19.3.0))(react@19.3.0))
@@ -195,7 +195,7 @@ importers:
         version: 19.3.0(@types/react@19.3.0)
       convex-test:
         specifier: ^0.0.66
-        version: 0.0.66(convex@1.49.0(@clerk/react@6.18.4(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react@19.3.0))
+        version: 0.0.66(convex@1.51.1(@clerk/react@6.18.4(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react@19.3.0))
       eslint:
         specifier: ^9
         version: 9.39.5
@@ -2391,8 +2391,8 @@ packages:
     peerDependencies:
       convex: ^1.43.0
 
-  convex@1.49.0:
-    resolution: {integrity: sha512-mkr9oXF8/arkCI1kvYyGytWd62oVXNABh4uwLeI4UQVN6Zuudm4DlmSzNUJKF63djk6f/uUXC+6ffuVSkPLvzA==}
+  convex@1.51.1:
+    resolution: {integrity: sha512-LAtNLHcSmLJrzIGi+NieEqeDrRv5APTeNFaNsp7PVY98LM4e5VDZer8JRoGe0mXCcg2oAVOUTsP4QjivKkOiow==}
     engines: {node: '>=22.0.0', npm: '>=7.0.0'}
     hasBin: true
     peerDependencies:
@@ -6500,11 +6500,11 @@ snapshots:
 
   convert-source-map@2.0.0: {}
 
-  convex-test@0.0.66(convex@1.49.0(@clerk/react@6.18.4(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react@19.3.0)):
+  convex-test@0.0.66(convex@1.51.1(@clerk/react@6.18.4(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react@19.3.0)):
     dependencies:
-      convex: 1.49.0(@clerk/react@6.18.4(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react@19.3.0)
+      convex: 1.51.1(@clerk/react@6.18.4(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react@19.3.0)
 
-  convex@1.49.0(@clerk/react@6.18.4(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react@19.3.0):
+  convex@1.51.1(@clerk/react@6.18.4(react-dom@19.3.0(react@19.3.0))(react@19.3.0))(react@19.3.0):
     dependencies:
       esbuild: 0.27.0
       prettier: 3.9.10
@@ -6915,7 +6915,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  eslint-plugin-import@2.32.0(eslint-import-resolver-typescript@3.10.1(eslint-plugin-import@2.32.0(eslint@9.39.5))(eslint@9.39.5))(eslint@9.39.5):
+  eslint-plugin-import@2.32.0(eslint-import-resolver-typescript@3.10.1)(eslint@9.39.5):
     dependencies:
       '@rtsao/scc': 1.1.0
       array-includes: 3.2.0
