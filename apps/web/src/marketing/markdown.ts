@@ -1,6 +1,7 @@
 import { absoluteUrl, SOURCE_URL } from "../lib/site";
 import { toolMarkdownBodies } from "../tools/markdown";
 import { connectBody } from "./connect";
+import { googleCalendarBody } from "./google-calendar";
 import { contactBody, legalUpdated, operator, privacyBody, privacyUpdated, supportEmail, termsBody } from "./legal";
 
 /**
@@ -50,12 +51,14 @@ At midnight, anything you didn't finish moves to the new day on its own, marked 
 - **Themes:** light and dark.
 - **Sync:** changes show up right away in every open window.
 - **Phone:** works in your phone's browser too.
+- **Google Calendar:** events import as tasks, and edits sync back. [How it works](${absoluteUrl("/google-calendar")})
 
 ## Pages
 
 - [About](${absoluteUrl("/about")})
 - [Free tools](${absoluteUrl("/tools")})
 - [Connect your AI app](${absoluteUrl("/connect-ai")})
+- [Google Calendar](${absoluteUrl("/google-calendar")})
 - [Contact](${absoluteUrl("/contact")})
 - [Privacy](${absoluteUrl("/privacy")})
 - [Terms](${absoluteUrl("/terms")})
@@ -85,6 +88,8 @@ const absolute = (body: string) => body.replace(/\]\((\/[^)]*)\)/g, (_, path: st
 const contact = `# Contact\n\n${absolute(contactBody)}\n`;
 
 const connectAi = `# Connect your AI app to Beans\n\n${absolute(connectBody)}\n`;
+
+const googleCalendar = `# Your Google Calendar events, as Beans tasks\n\n${absolute(googleCalendarBody)}\n`;
 
 const privacy = `# Privacy policy\n\nLast updated ${privacyUpdated}\n\n${absolute(privacyBody)}\n`;
 
@@ -122,6 +127,7 @@ const bodies: Record<string, string> = {
   "/pricing": pricing,
   "/about": about,
   "/connect-ai": connectAi,
+  "/google-calendar": googleCalendar,
   "/contact": contact,
   "/privacy": privacy,
   "/terms": terms,
@@ -137,6 +143,7 @@ There's no page at this address. Try one of these instead:
 - [About](${absoluteUrl("/about")})
 - [Free tools](${absoluteUrl("/tools")})
 - [Connect your AI app](${absoluteUrl("/connect-ai")})
+- [Google Calendar](${absoluteUrl("/google-calendar")})
 - [Contact](${absoluteUrl("/contact")})
 - [Privacy](${absoluteUrl("/privacy")})
 - [Terms](${absoluteUrl("/terms")})

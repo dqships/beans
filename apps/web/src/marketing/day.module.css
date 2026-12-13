@@ -493,6 +493,13 @@
   max-width: 100%;
 }
 
+.calendarLink {
+  color: var(--color-text);
+  font-weight: var(--text-md-weight);
+  text-decoration: underline;
+  text-underline-offset: var(--space-1);
+}
+
 .phoneShot {
   width: 100%;
   border: var(--border-width) solid var(--color-border);

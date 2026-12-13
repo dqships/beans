@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
 import { appPolicy, clerkFrontendApi, hashedScriptPolicy, marketingPolicy, toolsPolicy } from "../lib/csp";
+import { llmsTxt } from "./llms";
 import { markdownFor, notFoundMarkdown, prefersMarkdown } from "./markdown";
 import { allPublicPages } from "./all-pages";
+import { publicPages } from "./pages";
 
 describe("public page metadata", () => {
   it.each(allPublicPages.map((page) => [page.path, page] as const))("%s fits the length limits", (_, page) => {
@@ -18,6 +20,25 @@ describe("public page metadata", () => {
       expect(body!.match(/^# /gm)).toHaveLength(1);
     }
     expect(notFoundMarkdown).toContain("# Page not found");
+  });
+});
+
+describe("google calendar page", () => {
+  it("states the sync rules plainly, with no Google endorsement claim", () => {
+    const body = markdownFor(publicPages.googleCalendar.path)!;
+    expect(publicPages.googleCalendar.path).toBe("/google-calendar");
+    expect(body).toContain("events become Beans tasks");
+    expect(body).toContain("Edits sync back");
+    expect(body).toContain("does not change Google Calendar");
+    expect(body).toContain("not sent to Google");
+    expect(body).toContain("does not sync while Beans is closed");
+    expect(body).not.toMatch(/verified|endorsed|partner/i);
+  });
+
+  it("is linked from the home page markdown, llms.txt and the 404 page", () => {
+    expect(markdownFor("/")).toMatch(/\]\([^)]*\/google-calendar\)/);
+    expect(llmsTxt).toMatch(/\]\([^)]*\/google-calendar\)/);
+    expect(notFoundMarkdown).toMatch(/\]\([^)]*\/google-calendar\)/);
   });
 });
 

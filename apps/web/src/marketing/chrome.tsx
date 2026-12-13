@@ -58,6 +58,9 @@ export function SiteFooter() {
             <a href="/connect-ai">Connect your AI</a>
           </li>
           <li>
+            <a href="/google-calendar">Google Calendar</a>
+          </li>
+          <li>
             <a href="/contact">Contact</a>
           </li>
           <li>

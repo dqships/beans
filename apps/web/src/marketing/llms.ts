@@ -10,6 +10,7 @@ const links = [
   ["Pricing", publicPages.pricing.path, "Plans, the free trial and how to cancel"],
   ["About", publicPages.about.path, "What Beans is and how it works"],
   ["Free tools", publicPages.tools.path, "Timers, planners and time calculators that work in a browser with no account"],
+  ["Google Calendar", publicPages.googleCalendar.path, "Import Google Calendar events as Beans tasks; edits sync back"],
   ["Contact", publicPages.contact.path, "Support email for help, billing, refunds and account requests"],
   ["Privacy", publicPages.privacy.path, "What Beans collects, why, and who handles it"],
   ["Terms", publicPages.terms.path, "Accounts, the free trial, billing, cancelling and refunds"],

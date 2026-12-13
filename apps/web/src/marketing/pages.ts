@@ -12,7 +12,7 @@ export const publicPages = {
     title: "Beans: a daily planner for your tasks and your time",
     description:
       "Beans is a daily planner. Write down everything you need to do, choose what you'll get to today, and block out the time to do it on your schedule.",
-    lastModified: "2026-10-31",
+    lastModified: "2026-12-13",
   },
   pricing: {
     path: "/pricing",
@@ -48,6 +48,13 @@ export const publicPages = {
     description:
       "Paste one address into Claude, ChatGPT, Cursor or another MCP app, sign in to Beans, and your AI can plan your days, add tasks and read your analytics.",
     lastModified: "2026-11-08",
+  },
+  googleCalendar: {
+    path: "/google-calendar",
+    title: "Google Calendar in Beans: events become tasks",
+    description:
+      "Connect Google Calendar and your events become Beans tasks you can plan, timebox and check off. Edits sync back to Google. Disconnect any time.",
+    lastModified: "2026-12-13",
   },
   privacy: {
     path: "/privacy",

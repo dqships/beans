@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import type { PageConfig } from "next";
 import { SiteFooter, SiteHeader } from "@/marketing/chrome";
-import { Closing, Day, Film, Midnight, Packet, Vine, gardenClass, stalkClass } from "@/marketing/day";
+import { Closing, Day, Film, GoogleCalendar, Midnight, Packet, Vine, gardenClass, stalkClass } from "@/marketing/day";
 import { Demo, Hero } from "@/marketing/hero";
 import { PageHead } from "@/marketing/head";
 import { publicPages } from "@/marketing/pages";
@@ -25,6 +25,7 @@ export default function Landing() {
             <Day />
             <Midnight />
             <Packet />
+            <GoogleCalendar />
             <Closing />
           </div>
         </div>
