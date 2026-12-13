@@ -128,7 +128,7 @@ People connect Claude, ChatGPT and other AI apps to read and change their planne
 
 
 - [ ] Desktop app: see "Desktop app, saved for later" in `RESEARCH.md`
-- [ ] Google Calendar import built on `muse/google-calendar-plan` (PR #40, 2026-12-13): events become native Beans tasks, write-back as a side effect (`docs/ideas/google-calendar.md`). Awaiting DQ merge plus Google dashboard steps in `docs/DEPLOY.md` section 6 (enable Calendar API, add scopes, test user, `GOOGLE_SYNC_SECRET`, OAuth verification), then a real-Google end-to-end check. Not deployed.
+- [ ] Google Calendar import built on `muse/google-calendar-plan` (PR #41, 2026-12-13): events become native Beans tasks, write-back as a side effect (`docs/ideas/google-calendar.md`). Awaiting DQ merge plus Google dashboard steps in `docs/DEPLOY.md` section 6 (enable Calendar API, add scopes, test user, `GOOGLE_SYNC_SECRET`, OAuth verification), then a real-Google end-to-end check. Not deployed.
 - [ ] Other calendar accounts, attachments, import and export, notifications
 - [ ] MCP after launch: `update_list` and `delete_list`, stale-task analytics, templates (`docs/ideas/mcp.md`)
 

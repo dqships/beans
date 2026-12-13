@@ -1,6 +1,6 @@
 # Beans + Google Calendar
 
-Status: built 2026-12-13 on branch `muse/google-calendar-plan` (PR #40), awaiting DQ's merge and the Google dashboard steps below. Not deployed, and not yet tested against a real Google account.
+Status: built 2026-12-13 on branch `muse/google-calendar-plan` (PR #41), awaiting DQ's merge and the Google dashboard steps below. Not deployed, and not yet tested against a real Google account.
 
 ## The idea, in DQ's words
 
