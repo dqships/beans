@@ -147,6 +147,7 @@ export function baseTask(id: string, now: number): Task {
     seriesId: null,
     seriesDate: null,
     rolledFrom: null,
+    googleEventId: null,
   };
 }
 
@@ -293,6 +294,9 @@ export function deleteTask(id: string, now: number = Date.now()): Op[] {
 export function restoreTask(state: BeansState, id: string, today: DateKey): Op[] {
   const task = state.tasks[id];
   if (!task) return [];
+  // An imported task goes back to its Google day and time, not today: moving
+  // it would count as an edit and sync would move the Google event.
+  if (task.googleEventId) return [patch("tasks", id, { deletedAt: null })];
   const orders = containerOrders(state, today, null, id);
   return [patch("tasks", id, { deletedAt: null, date: today, listId: null, start: null, order: orderAtTop(orders) })];
 }
@@ -314,6 +318,8 @@ export function duplicateTask(state: BeansState, id: string, now: number = Date.
       seriesId: null,
       seriesDate: null,
       rolledFrom: null,
+      // A copy is a native task. Only the original stays linked to Google.
+      googleEventId: null,
     }),
   ];
   subtasksFor(state, id).forEach((s) => {

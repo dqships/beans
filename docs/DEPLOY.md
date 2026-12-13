@@ -7,7 +7,7 @@ Beans runs on Vercel (the Next.js app), Convex (data, the rollover job and the S
 | File | Purpose |
 |---|---|
 | `apps/web/vercel.json` | Install and build commands, and the Ignored Build Step |
-| `apps/web/scripts/vercel-ignore-build.mjs` | Skips builds when nothing the web app uses changed, and always for `claude/` and `codex/` branches |
+| `apps/web/scripts/vercel-ignore-build.mjs` | Skips builds when nothing the web app uses changed, and always for `claude/`, `codex/` and `muse/` branches |
 | `convex/auth.config.ts` | Trusts Clerk tokens once `CLERK_JWT_ISSUER_DOMAIN` is set |
 | `convex/crons.ts` | Rollover and Trash cleanup every 15 minutes |
 | `convex/http.ts` | The Stripe webhook, at `https://<deployment>.convex.site/stripe/webhook` |
@@ -57,6 +57,7 @@ It pushes the Convex functions, then builds the web app with the matching `NEXT_
    | `NEXT_PUBLIC_CLERK_SIGN_UP_URL` | `/sign-up` | `/sign-up` |
    | `NEXT_PUBLIC_SITE_URL` | `https://<your domain>` | leave unset |
    | `MCP_SERVER_SECRET` | the production Convex deployment's value | the dev or preview deployment's value |
+| `GOOGLE_SYNC_SECRET` | the production Convex deployment's value | the dev or preview deployment's value |
 
    Don't set any `BEANS_TEST_AUTH` variable on Vercel. Production builds ignore them, but they don't belong there.
 5. Deploy. Then sign in on the deployed site, add a task, open a second window, and check it syncs.
@@ -105,7 +106,39 @@ The Beans MCP server is the `/mcp` route of the same app, at `https://mcp.beans.
 3. In the Clerk Dashboard, OAuth applications, Settings: turn on **Publish CIMD support**, first on development, then production. Leave client admission at "Any compatible CIMD client". Turn on DCR only for an AI app that can't use CIMD.
 4. Check: `curl -i -X POST https://mcp.beans.followusai.com/mcp` answers 401 with `WWW-Authenticate`, and `https://mcp.beans.followusai.com/.well-known/oauth-protected-resource/mcp` lists `"resource":"https://mcp.beans.followusai.com/mcp"`.
 
-### 6. PostHog
+### 6. Google Calendar
+
+Google Calendar events import as Beans tasks, and edits to imported tasks sync back. Plan and semantics: `docs/ideas/google-calendar.md`. The sync route is `POST /api/google-calendar/sync` in the web app; Clerk holds each person's Google token, and Convex stores no Google tokens. Until the steps below are done, Connect fails at Google and sync answers not-configured or needs-connect, which Settings shows plainly.
+
+1. In the Google Cloud project that already holds Beans' Google sign-in (`beans-513522`), enable the **Google Calendar API**.
+2. In the OAuth consent screen's data access, add exactly these scopes:
+   - `https://www.googleapis.com/auth/calendar.events`
+   - `https://www.googleapis.com/auth/calendar.calendarlist.readonly`
+3. While the consent screen is in testing, add DQ (and anyone else testing) as a **test user**. Test users can connect right away.
+4. Make one random secret per deployment, separate from the MCP secret, and set it in both places without printing it:
+
+   ```bash
+   openssl rand -hex 32 > /tmp/google-sync-secret
+   npx convex env set GOOGLE_SYNC_SECRET --deployment prod < /tmp/google-sync-secret
+   pbcopy < /tmp/google-sync-secret   # paste into Vercel: Settings, Environment Variables, Production
+   rm /tmp/google-sync-secret
+   ```
+
+   Preview deployments need their own value on their Convex preview deployment too, as with the MCP secret.
+5. Clerk needs no dashboard change: production already uses custom Google credentials, which is what lets Beans ask for the calendar scopes at connect time and read the Google token back. Do not add the calendar scopes to the Clerk Google connection's default scopes; Beans asks for them only when a person chooses Connect, so sign-up never asks for calendar access.
+6. Submit the consent screen for **Google OAuth verification** before offering this to the public. The calendar scopes are sensitive, so verification is required; there is no security assessment. Google will want the privacy policy's Google Calendar section (already in `apps/web/src/marketing/legal.ts`), a demo video of connecting and importing, and a justification for each scope. Until verification passes, only test users can connect.
+
+   Scope justifications, paste-ready for the consent screen and verification form. They say the same thing as the privacy policy's Google Calendar section:
+
+   > **calendar.events** — Beans is a daily planner. When a user chooses to connect Google Calendar, Beans imports events from the calendars the user selects (their primary calendar by default) and turns each event into a native planner task the user can tick off, drag, and timebox. When the user edits one of those imported tasks in Beans (title, notes, date/time, or duration), Beans writes that edit back to the same Google Calendar event so the two stay consistent. This needs read and write access to the user's existing events. A read-only scope cannot write edits back. `calendar.app.created` only covers calendars Beans itself created, so it cannot read the user's existing events. `calendar.events.owned` misses shared calendars the user does not own, which users import. Free/busy access has no titles or details, so there would be nothing to build a task from.
+
+   > **calendar.calendarlist.readonly** — Beans lists the user's calendars so the user can choose which ones to import. Only the primary calendar imports by default; others import only if the user turns them on in Settings.
+
+   > **How the data is used** — Beans reads only the calendars the user selects, in a rolling window from 7 days back to 60 days ahead, and stores imported events as the user's own tasks in their planner. Google Calendar data is never sold, never shared for advertising, and is used only to import events as tasks and sync the user's edits back, in line with the Google API Services User Data Policy, including its Limited Use requirements. The user can disconnect at any time in Settings, which stops sync; imported tasks then stay in Beans as normal tasks. Completing or deleting a task in Beans never deletes the Google event, and tasks created in Beans are not sent to Google.
+
+7. Check with a test user: sign in, Settings, Connected apps, Connect Google Calendar, allow access, and the primary calendar's events from 7 days back to 60 days ahead appear as tasks. Edit one in Beans and see Google change; edit one in Google, reopen Beans, and see the task change.
+
+### 7. PostHog
 
 Product analytics go to the Beans PostHog project (id 708990, US cloud). The project key is public.
 
@@ -128,7 +161,7 @@ Every event has `product: "beans"` and the Clerk user id as `distinct_id`; the p
 1. Vercel: `NEXT_PUBLIC_POSTHOG_KEY` (the `phc_…` key) for Production and Preview. Without it the planner loads no PostHog and the marketing pages send no page views.
 2. Stripe: the "Beans production" webhook endpoint sends `invoice.paid` (added by DQ) and `customer.subscription.deleted` (in its list from the start). Without them `paid` and `subscription_cancelled` never fire.
 
-### 7. Before a public launch
+### 8. Before a public launch
 
 - Legal review: privacy policy, terms, and what sign-in data Clerk and Convex store.
 

@@ -7,8 +7,8 @@
 export const operator = "FollowUs AI LLC";
 export const supportEmail = "support@followusai.com";
 export const legalUpdated = "November 4, 2026";
-/** The privacy policy changed after the terms did: the free tools and what they keep in the browser. */
-export const privacyUpdated = "November 11, 2026";
+/** The privacy policy changed after the terms did: Google Calendar import. */
+export const privacyUpdated = "December 13, 2026";
 
 const mail = `[${supportEmail}](mailto:${supportEmail})`;
 
@@ -50,6 +50,7 @@ export const privacyBody = `Beans is a daily planner run by ${operator} ("we"). 
 - **Where you came from, when you sign up.** If you arrive from another site or a link with campaign (utm) tags, the links on the public pages carry that site's address, the tags and the page you landed on in their web address, to the sign-up page. Nothing is stored on your device for this on the public pages. The sign-up page keeps them in your browser's session storage until you close the tab, and when you create an account they're saved with it in PostHog, so we can see which sites and campaigns bring people to Beans.
 - **How you use the planner.** On the planner and its sign-in pages, PostHog records the pages you view, what you click, and a few account events: signing up, planning your first day, planning a day (at most once a day, with how far ahead), starting a checkout (the plan, price and any launch code), your first payment (its plan and amount), and a subscription ending (its plan, how long it lasted and the reason you picked, if any). With them come your browser, operating system, device type, IP address and the rough location it gives. Once you sign in, this is linked to your Beans account and its email address. Session replay is off.
 - **Connected AI apps.** If you connect an AI app to Beans, we record which app it is and when it last used Beans.
+- **Google Calendar.** If you connect Google Calendar, we read the events on the calendars you choose, 7 days back to 60 days ahead, and save them in your planner as tasks: title, description, time, length, location, meeting link and organizer. When you edit one of those tasks in Beans, we send the change back to Google Calendar. We don't read your other Google data, and tasks you create in Beans are not sent to Google.
 - **Messages to us.** If you email us, we keep the message and anything you attach.
 
 ## Cookies and local storage
@@ -72,7 +73,8 @@ If you're in the European Economic Area or the UK: we use your information to pr
 
 These companies process information for us, only to provide their part of Beans:
 
-- **Clerk** handles sign-in and your account details.
+- **Clerk** handles sign-in and your account details. If you connect Google Calendar, Clerk also holds the Google access token Beans uses to read and update your events; Beans doesn't store that token.
+- **Google** provides Google Calendar. If you connect it, Beans reads your chosen calendars' events and sends back edits you make to imported tasks, as described below.
 - **Convex** stores your planner and runs the server code that syncs it.
 - **Stripe** processes payments and manages subscriptions and invoices.
 - **Vercel** hosts the website and provides Web Analytics.
@@ -81,6 +83,14 @@ These companies process information for us, only to provide their part of Beans:
 We may also share information if the law requires it, to protect people's safety, or as part of a sale or merger of the business, in which case this policy would still apply to it.
 
 These providers store data in the United States. When information moves from the European Economic Area or the UK to the US, they rely on safeguards such as Standard Contractual Clauses.
+
+## Google Calendar
+
+You can connect Google Calendar in Settings, under Connected apps. Beans asks Google only for permission to see your calendar list and to view and edit events, and only when you choose Connect, never at sign-up. Your primary calendar imports first; other calendars import only if you turn them on.
+
+Imported events become tasks in your planner, so they are stored like your other tasks and covered by the rest of this policy. Beans syncs when you open the planner, when you come back to the tab, every 10 minutes while it is open, after you edit an imported task, and when you choose Sync now. Completing or deleting an imported task in Beans does not change Google Calendar. Editing its title, notes, day, time or length does, and Beans sends that edit to Google without emailing the event's attendees.
+
+You can disconnect Google Calendar at any time in Settings, under Connected apps. Sync stops, Beans deletes its record of which tasks came from which events, and the imported tasks stay in your planner as normal tasks. Disconnecting in Beans does not remove Beans' access in your Google account; you can remove that in your Google Account's third-party access settings. Beans' use of information received from Google APIs follows the Google API Services User Data Policy, including its Limited Use requirements: Google Calendar data is used only to import your events as tasks and sync your edits back, is never sold, never used for advertising, and is not read by people except as needed to run Beans, keep it secure, or follow the law.
 
 ## Connected AI apps
 
@@ -97,6 +107,7 @@ You can connect an AI app, such as Claude or ChatGPT, to your planner. Once you 
 ## Your choices and rights
 
 - Change your name, email address, photo or password in Settings, under Manage account.
+- Disconnect Google Calendar, or choose which calendars import, in Settings, under Connected apps.
 - Cancel your subscription, switch plans, or update your card or billing email in Settings, under Subscription, then Manage subscription.
 - Ask for a copy of your data, or to delete your account, by emailing ${mail} from your account's email address. When we delete your account at your request, we cancel your subscription too.
 

@@ -84,6 +84,72 @@ export default defineSchema({
     lastUsedAt: v.number(),
     revokedAt: v.union(v.number(), v.null()),
   }).index("by_user_client", ["userId", "clientId"]),
+  /**
+   * One row per user per Google calendar they can see. `enabled` calendars
+   * import; the primary starts enabled and the rest wait for a toggle in
+   * Settings. Plan: `docs/ideas/google-calendar.md`.
+   */
+  googleCalendars: defineTable({
+    userId: v.string(),
+    calendarId: v.string(),
+    name: v.string(),
+    color: v.union(v.string(), v.null()),
+    primary: v.boolean(),
+    enabled: v.boolean(),
+    lastSyncedAt: v.union(v.number(), v.null()),
+    lastError: v.union(v.string(), v.null()),
+    updatedAt: v.number(),
+  })
+    .index("by_user", ["userId"])
+    .index("by_user_calendar", ["userId", "calendarId"]),
+  /**
+   * One row per imported Google event occurrence, linking it to its Beans
+   * task. The `synced*` fields are the last values both sides agreed on, so
+   * sync can tell which side changed. A tombstone means the person trashed
+   * the task in Beans and sync must not bring it back. No Google tokens are
+   * stored anywhere in Convex; Clerk holds them.
+   */
+  googleEventLinks: defineTable({
+    userId: v.string(),
+    calendarId: v.string(),
+    eventId: v.string(),
+    recurringEventId: v.union(v.string(), v.null()),
+    originalStart: v.union(v.string(), v.null()),
+    taskClientId: v.string(),
+    etag: v.union(v.string(), v.null()),
+    googleUpdated: v.union(v.number(), v.null()),
+    syncedHash: v.string(),
+    syncedTitle: v.string(),
+    syncedNotes: v.string(),
+    syncedDate: v.union(v.string(), v.null()),
+    syncedStart: v.union(v.string(), v.null()),
+    syncedEstimate: v.union(v.number(), v.null()),
+    syncedDueDate: v.union(v.string(), v.null()),
+    allDay: v.boolean(),
+    durationMinutes: v.union(v.number(), v.null()),
+    durationDays: v.union(v.number(), v.null()),
+    dirty: v.boolean(),
+    tombstone: v.boolean(),
+    htmlLink: v.union(v.string(), v.null()),
+    location: v.union(v.string(), v.null()),
+    meetUrl: v.union(v.string(), v.null()),
+    organizer: v.union(v.string(), v.null()),
+    lastError: v.union(v.string(), v.null()),
+    updatedAt: v.number(),
+  })
+    .index("by_user", ["userId"])
+    .index("by_user_event", ["userId", "calendarId", "eventId"])
+    .index("by_user_task", ["userId", "taskClientId"]),
+  /**
+   * One row per user who has connected or disconnected Google Calendar.
+   * `disconnectedAt` stops the planner syncing on open after Disconnect,
+   * even though Google access may still be granted in Clerk.
+   */
+  googleCalendarState: defineTable({
+    userId: v.string(),
+    disconnectedAt: v.union(v.number(), v.null()),
+    updatedAt: v.number(),
+  }).index("by_user", ["userId"]),
   /** One row per user: MCP calls this minute and changes today (UTC), for the rate limits. */
   mcpUsage: defineTable({
     userId: v.string(),

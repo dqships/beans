@@ -47,6 +47,12 @@ export interface Task extends BaseRecord {
   seriesDate: DateKey | null;
   /** Day the task last rolled over from, for the "rolled over" tag. */
   rolledFrom: DateKey | null;
+  /**
+   * The Google Calendar event this task was imported from, when it came from
+   * Google. Absent or `null` on native tasks. Only used to skip rollover and
+   * to show the task's origin; everything else treats the task as native.
+   */
+  googleEventId?: string | null;
 }
 
 export interface Subtask extends BaseRecord {

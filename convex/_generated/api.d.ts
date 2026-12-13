@@ -11,6 +11,7 @@
 import type * as analytics from "../analytics.js";
 import type * as billing from "../billing.js";
 import type * as crons from "../crons.js";
+import type * as googleCalendar from "../googleCalendar.js";
 import type * as http from "../http.js";
 import type * as lib from "../lib.js";
 import type * as maintenance from "../maintenance.js";
@@ -30,6 +31,7 @@ declare const fullApi: ApiFromModules<{
   analytics: typeof analytics;
   billing: typeof billing;
   crons: typeof crons;
+  googleCalendar: typeof googleCalendar;
   http: typeof http;
   lib: typeof lib;
   maintenance: typeof maintenance;

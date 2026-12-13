@@ -32,6 +32,7 @@ import {
 } from "@beans/core";
 import {
   useActions,
+  useBackend,
   useLabel,
   useLists,
   useSeries,
@@ -41,6 +42,7 @@ import {
   useTicker,
   useToday,
 } from "@/data/hooks";
+import { useGoogleTaskOrigin } from "@/data/google-calendar";
 import { Button, IconButton } from "@/ui/Button";
 import { LabelDot, TextInput } from "@/ui/controls";
 import { BeanCheckbox } from "@/ui/garden";
@@ -235,10 +237,16 @@ function TaskDetails({ task, onClose }: { task: Task; onClose: () => void }) {
         </Field>
 
         <Field icon={ArrowsClockwise} name="Repeats">
-          <button type="button" className={styles.fieldValue} onClick={openPicker("repeat")}>
-            {series ? describeRule(series.rule) : <Empty text="Doesn't repeat" />}
-          </button>
+          {task.googleEventId ? (
+            <span className={styles.empty}>In Google Calendar</span>
+          ) : (
+            <button type="button" className={styles.fieldValue} onClick={openPicker("repeat")}>
+              {series ? describeRule(series.rule) : <Empty text="Doesn't repeat" />}
+            </button>
+          )}
         </Field>
+
+        {task.googleEventId ? <GoogleOrigin taskId={task.id} /> : null}
       </div>
 
       <div className={styles.divider} />
@@ -415,6 +423,40 @@ function TaskDetails({ task, onClose }: { task: Task; onClose: () => void }) {
 function toMinutes(t: string) {
   const [h, m] = t.split(":").map(Number);
   return (h ?? 0) * 60 + (m ?? 0);
+}
+
+/** Where an imported task came from, with the way back to Google. */
+function GoogleOrigin({ taskId }: { taskId: string }) {
+  const backend = useBackend();
+  if (backend !== "convex") {
+    return (
+      <Field icon={CalendarBlank} name="Google Calendar">
+        <span className={styles.empty}>Imported from Google Calendar</span>
+      </Field>
+    );
+  }
+  return <GoogleOriginRow taskId={taskId} />;
+}
+
+function GoogleOriginRow({ taskId }: { taskId: string }) {
+  const origin = useGoogleTaskOrigin(taskId);
+  const details = [origin?.calendarName, origin?.location, origin?.organizer ? `with ${origin.organizer}` : null].filter(Boolean);
+  return (
+    <Field icon={CalendarBlank} name="Google Calendar">
+      <span className={styles.originText}>{details.length ? details.join(" · ") : "Imported from Google Calendar"}</span>
+      {origin?.htmlLink ? (
+        <a className={styles.aside} href={origin.htmlLink} target="_blank" rel="noreferrer">
+          Open in Google Calendar
+        </a>
+      ) : null}
+      {origin?.meetUrl ? (
+        <a className={styles.aside} href={origin.meetUrl} target="_blank" rel="noreferrer">
+          Join meeting
+        </a>
+      ) : null}
+      <span className={styles.aside}>Edits sync back. Moving it to a list or the Brain Dump unlinks it.</span>
+    </Field>
+  );
 }
 
 function Field({ icon, name, children }: { icon: typeof Clock; name: string; children: ReactNode }) {

@@ -1,6 +1,6 @@
 # Beans + Google Calendar
 
-Status: plan, written 2026-12-13. Nothing built yet.
+Status: built 2026-12-13 on branch `muse/google-calendar-plan` (PR #41), awaiting DQ's merge and the Google dashboard steps below. Not deployed, and not yet tested against a real Google account.
 
 ## The idea, in DQ's words
 
@@ -58,7 +58,7 @@ of them before the build:
 | Google event | Beans task |
 |---|---|
 | `summary` | `title` (`(No title)` when empty) |
-| `description`, `location`, Meet link, organizer | `notes`, as editor HTML via `textToNotes` |
+| `description` | `notes`, as editor HTML via `textToNotes`. Location, Meet link and organizer are kept on the link row and shown in task details instead (see As built) |
 | Timed start | `date` + `start` in the person's time zone |
 | Duration | `estimate` in minutes, so the Timebox block is the event's length |
 | All-day, one day | `date`, no `start`, no estimate |
@@ -109,7 +109,7 @@ Fits the patterns already in the repo; no new services.
     calendars for the picker)
   - Not the full `calendar` scope: Beans never shares or deletes calendars.
 - **Tokens:** Clerk holds them. The web app's server route calls
-  `getUserOauthAccessToken(userId, "oauth_google")` per sync. No Google
+  `getUserOauthAccessToken(userId, "google")` (the installed Clerk backend's current spelling; `"oauth_google"` is deprecated there) per sync. No Google
   tokens are stored in Convex, and no refresh-token handling is ours.
 - **Sync route:** `POST /api/google-calendar/sync` in the web app. It checks
   the Clerk session, fetches the Google token, reads the chosen calendars'
@@ -197,3 +197,61 @@ makes extra scopes and token retrieval possible.
 - Write-back of notes: description round-trips through Beans' rich-text
   notes, so heavy formatting in Google may flatten. Acceptable in v1, worth
   watching.
+
+## As built (2026-12-13)
+
+Built to the plan above, with these deviations, each deliberate:
+
+- **Location, Meet link and organizer live on the link row**, shown in task
+  details next to "Open in Google Calendar", instead of being appended to
+  `notes`. Appending them would corrupt the description round-trip: the next
+  write-back would send the appended lines into Google's description, and
+  each re-import would append them again. Notes hold the Google description
+  only.
+- **A third table, `googleCalendarState`**, remembers Disconnect. Without it,
+  planner auto-sync would reconnect on the next open just because Clerk
+  still holds the Google scopes. Disconnect also does not remove the Google
+  external account in Clerk, because for Google sign-in users that account
+  is how they sign in. Revoking access stays the person's choice in their
+  Google account, and Settings and the privacy policy say so.
+- **Missing events are verified by id** (`events.get`) before the
+  delete/decline rule runs. Absence from the window list alone is not proof
+  of deletion: the event may have moved out of the window. A linked event
+  with unsynced Beans edits is checked by id even outside the window, so
+  write-back is not lost when it ages out.
+- **Moving an imported task to a list or the Brain Dump** (clearing its
+  date) unlinks it and makes it a normal task, because Google has no
+  undated event to write back to. The Google event itself is untouched, so
+  if it is still in the window the next sync imports it fresh. Task details
+  say this where the origin shows.
+- **All-day and timed convert on write-back.** Giving an all-day imported
+  task a start time makes the Google event timed; clearing a timed task's
+  start makes it all-day. Clearing the estimate on a timed task keeps the
+  event's stored length (60 minutes if none) when the time itself changes.
+- **The sync secret is its own**: `GOOGLE_SYNC_SECRET`, separate from
+  `MCP_SERVER_SECRET`, set to the same value in Vercel and on the Convex
+  deployment. Setup steps and the paste-ready scope justifications for
+  Google verification are in `docs/DEPLOY.md`, section 6.
+- **Sync triggers as planned**: planner open, tab focus (throttled to 2
+  minutes), every 10 minutes while open, Sync now, and about 2.5 seconds
+  after an imported task is edited in the planner. Edits made through the
+  MCP tools do not trigger an immediate sync; they write back on the next
+  open, focus, interval or manual sync.
+- **Caps**: 5,000 events per calendar per sync, 100 missing-event checks
+  per calendar per sync, 200 calendars. A calendar that disappears from
+  Google's list is disabled and its tasks stay; its links are not
+  deletion-reconciled.
+- **Conflict timestamps** compare the task's `updatedAt` with Google's
+  `updated`. A Beans-only edit (label, done) also bumps `updatedAt`, so a
+  same-window conflict is slightly biased toward Beans. Dirty Beans edits
+  are still never overwritten by older Google values, and a failed
+  write-back stays dirty and retries next sync.
+
+Verified by tests: core mapping and patch rules, Convex reconciliation
+(import, idempotent re-import, conflicts, tombstone/restore, Google
+deletion, disconnect), and the Google API client's request shapes and error
+mapping against a fake fetch. Not verified: anything against a real Google
+or Clerk account. That needs DQ's dashboard steps above (enable the
+Calendar API, add the scopes, add himself as a test user, set
+`GOOGLE_SYNC_SECRET` in Vercel and Convex), then connect and check import,
+edit, write-back, delete and disconnect end to end.

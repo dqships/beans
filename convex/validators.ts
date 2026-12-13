@@ -33,6 +33,8 @@ export const taskFields = {
   seriesId: nullable(v.string()),
   seriesDate: nullable(v.string()),
   rolledFrom: nullable(v.string()),
+  /** Google Calendar event this task was imported from. Optional: rows from before the import feature don't have it. */
+  googleEventId: v.optional(nullable(v.string())),
 };
 
 export const subtaskFields = {
