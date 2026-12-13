@@ -180,6 +180,9 @@ export function ensureInstances(state: BeansState, from: DateKey, to: DateKey, n
 export function makeRepeating(state: BeansState, taskId: string, rule: string, today: DateKey, start: TimeKey | null = null, now: number = Date.now()): Op[] {
   const task = state.tasks[taskId];
   if (!task) return [];
+  // Imported Google Calendar occurrences already repeat in Google. A Beans
+  // series on top would make every occurrence twice.
+  if (task.googleEventId) return [];
   if (task.seriesId) return changeRule(state, task.seriesId, rule, task.seriesDate ?? task.date ?? today, now);
   const date = task.date ?? today;
   const series: RecurringSeries = {

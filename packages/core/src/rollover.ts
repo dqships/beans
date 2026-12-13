@@ -8,7 +8,9 @@ import { liveTasks } from "./tasks";
 export const ROLLOVER_MAX_DAYS = 14;
 
 function canRoll(state: BeansState, t: Task): boolean {
-  return !t.done && t.deletedAt === null && t.date !== null && (state.settings.rolloverRepeating || t.seriesId === null);
+  // Imported Google Calendar tasks never roll: yesterday's meeting stays on
+  // its day, and rolling it would sync back and move the Google event.
+  return !t.done && t.deletedAt === null && t.date !== null && !t.googleEventId && (state.settings.rolloverRepeating || t.seriesId === null);
 }
 
 /**
