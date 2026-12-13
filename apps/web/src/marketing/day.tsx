@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-html-link-for-pages -- no client runtime here, so links are plain anchors. */
 import { BeanMark, Illustration, ProductShot, SoilLine, VineLeaf } from "./art";
 import { Calls } from "./chrome";
 import { DemoTask } from "./hero";
@@ -307,6 +308,38 @@ export function Packet() {
           alt="The Beans phone layout showing Tuesday's tasks, with Brain Dump, Today and Timebox tabs"
           className={styles.phoneShot}
         />
+      </div>
+    </section>
+  );
+}
+
+/** Google Calendar events, imported as tasks. */
+export function GoogleCalendar() {
+  return (
+    <section className={styles.packet} aria-labelledby="google-calendar-title">
+      <div className={styles.packetText} data-reveal>
+        <h2 id="google-calendar-title" className={styles.h2}>
+          Your calendar, in your plan.
+        </h2>
+        <SoilLine />
+        <div className={styles.body}>
+          <p>
+            Connect Google Calendar and your events become Beans tasks. Check them off, drag them, timebox them, and edit them like
+            any other task. Edits sync back to Google.
+          </p>
+          <p>
+            <a href="/google-calendar" className={styles.calendarLink}>
+              How Google Calendar works in Beans
+            </a>
+          </p>
+        </div>
+      </div>
+      <div className={styles.packetPhone} data-reveal>
+        <ul className={cards.cards}>
+          <DemoTask title="Team standup" estimate="0:30" minutes={30} label="rain" time="9:30am" />
+          <DemoTask title="Dentist" estimate="1:00" minutes={60} label="sprout" time="2:00pm" />
+          <DemoTask title="Call with Sam" estimate="0:45" minutes={45} label="plum" time="4:15pm" />
+        </ul>
       </div>
     </section>
   );

@@ -1,0 +1,9 @@
+/* The Timebox shot on `/google-calendar`, inside the prose column. */
+.shot {
+  width: 100%;
+  max-width: calc(var(--layout-column) * 2);
+  justify-self: center;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+}

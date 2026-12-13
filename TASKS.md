@@ -128,11 +128,13 @@ People connect Claude, ChatGPT and other AI apps to read and change their planne
 
 
 - [ ] Desktop app: see "Desktop app, saved for later" in `RESEARCH.md`
-- [ ] Google Calendar import built on `muse/google-calendar-plan` (PR #41, 2026-12-13): events become native Beans tasks, write-back as a side effect (`docs/ideas/google-calendar.md`). Awaiting DQ merge plus Google dashboard steps in `docs/DEPLOY.md` section 6 (enable Calendar API, add scopes, test user, `GOOGLE_SYNC_SECRET`, OAuth verification), then a real-Google end-to-end check. Not deployed.
+- [ ] Google OAuth verification for the calendar scopes: demo video, then submit (`docs/DEPLOY.md` section 6). Import and write-back verified live by DQ, 2026-12-13.
 - [ ] Other calendar accounts, attachments, import and export, notifications
 - [ ] MCP after launch: `update_list` and `delete_list`, stale-task analytics, templates (`docs/ideas/mcp.md`)
 
 ## Done
+
+- 2026-12-13: Google Calendar landing page at `/google-calendar`, linked from the home page, footer, sitemap, `llms.txt` and markdown versions. Import (PR #41) and the redeploy fix (PR #42) merged and deployed; DQ connected live and verified import and write-back.
 
 - 2026-11-11: Built 19 free tools at `/tools` on `claude/free-tools`, picked from keyword research (`docs/seo/2026-11-10-free-tools-keyword-findings.md`): Pomodoro timer, countdown timer, stopwatch, break timer, time blocking planner, daily planner template, weekly schedule maker, hours in a week, sleep calculator, to-do list, brain dump, Eisenhower matrix, habit tracker, time calculator, time duration calculator, time card calculator, hours to decimal, date calculator and time zone meeting planner. Each has its own page with head tags, schema (a free web app, breadcrumbs and its questions), a markdown version, a place in the sitemap and `llms.txt`, and unit-tested logic in `apps/web/src/tools/logic`. The index at `/tools` ships no JavaScript; each tool's page hydrates under a policy that runs this site's scripts only (`toolsPolicy`, plus a hashed `<meta>` policy from `_document`). Tools that save keep it in the browser's local storage, and the privacy policy says so. `@beans/core` now exports `billing`, `dates` and `duration` on their own, so a tool page doesn't load the planner's libraries. 442 web, 95 core and 91 Convex unit tests pass, and 156 tools and marketing browser tests pass against a production build (147 in development, where 9 production-only ones skip). Checked at 1440 and 390 in light and dark, and in print. Not run: the planner's browser tests, which need the local Convex backend (CI runs them).
 

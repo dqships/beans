@@ -3,7 +3,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { TOOL_PATHS } from "../src/tools/slugs";
 
 /** The pages that ship no framework JavaScript. Each free tool's page hydrates, and `tools.spec.ts` covers those. */
-const publicPaths = ["/", "/pricing", "/about", "/tools", "/connect-ai", "/contact", "/privacy", "/terms"];
+const publicPaths = ["/", "/pricing", "/about", "/tools", "/connect-ai", "/google-calendar", "/contact", "/privacy", "/terms"];
 
 /** `landing.js` and the zero-JS build only exist in production. Point E2E_URL at `next start` to run those. */
 const production = Boolean(process.env.E2E_URL);
