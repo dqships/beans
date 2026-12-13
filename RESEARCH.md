@@ -76,8 +76,8 @@ Browsers reserve some keys, so a few shortcuts must avoid them. Cmd+L, Cmd+T, Cm
 | Tier | Features |
 |---|---|
 | **v1 core** | Brain Dump, lists, infinite day board, tasks, task details, notes, subtasks, labels, estimates, actual time, Timebox, week calendar, drag and drop, rollover, repeats, search, filter, Trash and undo, light and dark, keyboard shortcuts, phone layout |
-| **v1 extras** | MCP server for people's own AI apps (`docs/ideas/mcp.md`), Focus mode, Quick Capture, count-up timer, Pomodoro, due dates, priority, templates, daily planning and shutdown, analytics, optional feature toggles |
-| **Later** | Desktop app, calendar accounts, attachments, data import and export, notifications |
+| **v1 extras** | MCP server for people's own AI apps (`docs/ideas/mcp.md`), Google Calendar import as native tasks with write-back (`docs/ideas/google-calendar.md`), Focus mode, Quick Capture, count-up timer, Pomodoro, due dates, priority, templates, daily planning and shutdown, analytics, optional feature toggles |
+| **Later** | Desktop app, other calendar accounts (Outlook, iCloud), attachments, data import and export, notifications |
 | **Out for now** | AI inside the app, email to task, Slack, Notion, Todoist, Zapier, mobile apps |
 
 ## Quality goals
