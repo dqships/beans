@@ -62,6 +62,10 @@ describe("Vercel build-skip script", () => {
     expect(run({ VERCEL_GIT_COMMIT_REF: "muse/convex-1-51", VERCEL_GIT_PREVIOUS_SHA: sha.base!, VERCEL_GIT_COMMIT_SHA: sha.web! })).toBe(0);
   });
 
+  it("builds a redeploy of the same commit, so new env vars take effect", () => {
+    expect(run({ VERCEL_GIT_COMMIT_REF: "main", VERCEL_GIT_PREVIOUS_SHA: sha.web!, VERCEL_GIT_COMMIT_SHA: sha.web! })).toBe(1);
+  });
+
   it("builds when there's nothing to compare with", () => {
     expect(run({ VERCEL_GIT_COMMIT_REF: "main", VERCEL_GIT_COMMIT_SHA: sha.docs! })).toBe(1);
     expect(run({ VERCEL_GIT_COMMIT_REF: "main", VERCEL_GIT_PREVIOUS_SHA: "0123456789abcdef0123456789abcdef01234567", VERCEL_GIT_COMMIT_SHA: sha.docs! })).toBe(1);
