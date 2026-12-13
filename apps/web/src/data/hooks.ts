@@ -68,6 +68,7 @@ import {
   type Template,
   type TemplateInput,
 } from "@beans/core";
+import { GOOGLE_EDIT_EVENT } from "./google-calendar";
 import { useDataStore } from "./store";
 
 const EMPTY: never[] = [];
@@ -306,6 +307,17 @@ export function useActions() {
       const state = current();
       const inverse = invertOps(state, ops);
       applyRef.current(ops);
+      // Editing an imported Google Calendar task asks for a sync shortly
+      // after, so the change writes back without waiting for the next open.
+      const googleFields = ["title", "notes", "date", "start", "estimate", "deletedAt"];
+      const touchedGoogle = ops.some((op) => {
+        if (op.kind === "put") return op.table === "tasks" && Boolean((op.record as Task).googleEventId);
+        if (op.kind === "patch")
+          return op.table === "tasks" && Boolean(state.tasks[op.id]?.googleEventId) && googleFields.some((f) => f in op.fields);
+        if (op.kind === "remove") return op.table === "tasks" && Boolean(state.tasks[op.id]?.googleEventId);
+        return false;
+      });
+      if (touchedGoogle && typeof window !== "undefined") window.dispatchEvent(new CustomEvent(GOOGLE_EDIT_EVENT));
       // Keep reads inside the same event handler consistent with what we just wrote.
       stateRef.current = applyOps(state, ops);
       return inverse;

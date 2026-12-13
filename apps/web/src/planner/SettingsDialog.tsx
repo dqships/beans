@@ -16,9 +16,10 @@ import {
   UserCircle,
   X,
 } from "@phosphor-icons/react";
-import { formatDuration, formatHour, ESTIMATE_PRESETS, relativeDay, shortDate, statusLine, todayIn, type FeatureFlags, type Settings } from "@beans/core";
+import { formatDuration, formatHour, formatTime, minutesNowIn, minutesToTime, ESTIMATE_PRESETS, relativeDay, shortDate, statusLine, todayIn, type FeatureFlags, type Settings } from "@beans/core";
 import { useBilling } from "@/data/billing";
 import { useConnectedApps, type ConnectedApp } from "@/data/connections";
+import { useGoogleCalendar } from "@/data/google-calendar";
 import { MCP_URL } from "@/mcp/config";
 import { useActions, useBackend, useLabels, useSettings } from "@/data/hooks";
 import { Button, IconButton } from "@/ui/Button";
@@ -424,6 +425,96 @@ function Account() {
   );
 }
 
+function GoogleCalendarSection() {
+  const google = useGoogleCalendar();
+  const settings = useSettings();
+  const zone = settings?.timeZone ?? "UTC";
+  const [busy, setBusy] = useState(false);
+  const run = (action: () => Promise<void>) => () => {
+    setBusy(true);
+    action()
+      .catch((e: unknown) => console.error(e))
+      .finally(() => setBusy(false));
+  };
+  const lastSynced = google.status?.lastSyncedAt
+    ? `Last synced ${relativeDay(todayIn(zone, google.status.lastSyncedAt), todayIn(zone)).toLowerCase()} at ${formatTime(minutesToTime(minutesNowIn(zone, google.status.lastSyncedAt)), settings?.timeFormat ?? "12h")}.`
+    : "Not synced yet.";
+  const error = google.message ?? google.status?.lastError ?? null;
+  const connected = Boolean(google.status?.connected);
+  const calendars = google.status?.calendars ?? [];
+  return (
+    <>
+      <h3 className={styles.subhead}>Google Calendar</h3>
+      <p className={styles.intro}>
+        Import your Google Calendar events as Beans tasks you can tick off, drag and timebox like any other task. Edits to an imported task
+        also update Google Calendar. Tasks you make in Beans stay in Beans.
+      </p>
+      {!google.available ? (
+        <p className={styles.rowHint}>
+          {google.status === null
+            ? "Sign in to connect Google Calendar. Sample data stays in this tab."
+            : "Google Calendar needs Google sign-in through Clerk, which the local test sign-in doesn't have."}
+        </p>
+      ) : google.status === undefined ? (
+        <p className={styles.rowHint}>Loading…</p>
+      ) : !connected && !google.scopesGranted ? (
+        <Row title="Google Calendar" hint={error ?? "Your primary calendar imports first. You can add others after connecting."}>
+          <Button variant="primary" disabled={busy} onClick={run(google.connect)}>
+            Connect Google Calendar
+          </Button>
+        </Row>
+      ) : (
+        <>
+          <Row title="Google Calendar" hint={error ?? lastSynced}>
+            <span className={styles.buttonRow}>
+              <Button disabled={busy || google.syncing} onClick={run(google.syncNow)}>
+                {google.syncing ? "Syncing…" : "Sync now"}
+              </Button>
+              <Button
+                disabled={busy}
+                onClick={() => {
+                  if (window.confirm("Disconnect Google Calendar? Sync stops and your imported tasks stay in Beans as normal tasks.")) {
+                    run(google.disconnect)();
+                  }
+                }}
+              >
+                Disconnect
+              </Button>
+            </span>
+          </Row>
+          {calendars.length ? (
+            <ul className={styles.appList} aria-label="Google calendars">
+              {calendars.map((calendar) => (
+                <li key={calendar.calendarId} className={styles.row}>
+                  <div className={styles.rowText}>
+                    <p className={styles.rowTitle}>
+                      <span className={styles.calendarDot} style={{ background: calendar.color ?? "var(--color-border)" }} aria-hidden="true" />{" "}
+                      {calendar.name}
+                      {calendar.primary ? <span className={styles.rowHint}> · Primary</span> : null}
+                    </p>
+                    <p className={styles.rowHint}>
+                      {calendar.lastError ?? (calendar.enabled ? "Events import as tasks." : "Not importing. Tasks already imported stay.")}
+                    </p>
+                  </div>
+                  <div className={styles.rowControl}>
+                    <Toggle
+                      label={`Import ${calendar.name}`}
+                      checked={calendar.enabled}
+                      onChange={(enabled) => run(() => google.setCalendarEnabled(calendar.calendarId, enabled))()}
+                    />
+                  </div>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className={styles.rowHint}>Finishing the connection. Your calendars will show up here after the first sync.</p>
+          )}
+        </>
+      )}
+    </>
+  );
+}
+
 function ConnectedApps() {
   const [copied, setCopied] = useState(false);
   const copy = () => {
@@ -437,6 +528,8 @@ function ConnectedApps() {
   };
   return (
     <div className={styles.group}>
+      <GoogleCalendarSection />
+      <h3 className={styles.subhead}>AI apps</h3>
       <p className={styles.intro}>
         Connect an AI app, such as Claude, ChatGPT or Cursor, and it can read your planner and change it for you. Paste this address into the app, then sign in to Beans and choose Allow.{" "}
         <a href="/connect-ai" target="_blank" rel="noreferrer">

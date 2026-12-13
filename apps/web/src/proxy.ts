@@ -15,7 +15,7 @@ import { carriedSource, carryLinks, MARKETING_PATHS } from "@/lib/source";
 const clerk =
   process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY && process.env.CLERK_SECRET_KEY ? clerkMiddleware() : null;
 
-const CLERK_ROUTES = /^\/(app|sign-in|sign-up|api|__clerk|mcp)(\/|$)/;
+const CLERK_ROUTES = /^\/(app|sign-in|sign-up|sso-callback|api|__clerk|mcp)(\/|$)/;
 
 /** The app's own host in production, which leaves the MCP addresses to the MCP host. */
 const appHost = /^https:\/\//.test(siteUrl) ? new URL(siteUrl).host : null;

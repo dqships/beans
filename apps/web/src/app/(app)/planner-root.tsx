@@ -3,6 +3,7 @@
 import { useSyncExternalStore } from "react";
 import { BillingGate } from "@/data/billing-gate";
 import { ConnectedAppsProvider } from "@/data/connections-provider";
+import { GoogleCalendarProvider } from "@/data/google-calendar";
 import { PlannerSession } from "@/data/session";
 import { LoadingScreen, PlannerApp, SetupNeeded } from "@/planner/PlannerApp";
 
@@ -16,7 +17,9 @@ export function PlannerRoot() {
     <PlannerSession loading={<LoadingScreen />} unconfigured={<SetupNeeded />}>
       <BillingGate loading={<LoadingScreen />}>
         <ConnectedAppsProvider>
-          <PlannerApp />
+          <GoogleCalendarProvider>
+            <PlannerApp />
+          </GoogleCalendarProvider>
         </ConnectedAppsProvider>
       </BillingGate>
     </PlannerSession>

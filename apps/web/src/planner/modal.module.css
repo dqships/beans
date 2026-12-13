@@ -247,3 +247,17 @@ button.aside:hover {
 .addSubtask {
   justify-self: start;
 }
+
+.originText {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+a.aside {
+  text-decoration: none;
+}
+
+a.aside:hover {
+  color: var(--color-text);
+  text-decoration: underline;
+}
