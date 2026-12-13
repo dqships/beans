@@ -128,7 +128,8 @@ People connect Claude, ChatGPT and other AI apps to read and change their planne
 
 
 - [ ] Desktop app: see "Desktop app, saved for later" in `RESEARCH.md`
-- [ ] Calendar accounts, attachments, import and export, notifications
+- [ ] Google Calendar import: events become Beans tasks, write-back as a side effect (plan: `docs/ideas/google-calendar.md`, DQ 2026-12-13)
+- [ ] Other calendar accounts, attachments, import and export, notifications
 - [ ] MCP after launch: `update_list` and `delete_list`, stale-task analytics, templates (`docs/ideas/mcp.md`)
 
 ## Done
