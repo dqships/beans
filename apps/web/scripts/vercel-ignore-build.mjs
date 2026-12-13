@@ -24,6 +24,9 @@ export function decide(env = process.env, run = git) {
   const current = env.VERCEL_GIT_COMMIT_SHA || "HEAD";
   const previous = env.VERCEL_GIT_PREVIOUS_SHA;
   if (!previous) return { build: true, reason: "Building: no previous deployment to compare with." };
+  // A redeploy of the same commit is deliberate, usually to pick up new
+  // environment variables. The diff would be empty, so build anyway.
+  if (previous === current) return { build: true, reason: "Building: redeploy of the same commit." };
   try {
     run(["cat-file", "-e", `${previous}^{commit}`]);
   } catch {
