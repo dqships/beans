@@ -186,6 +186,7 @@ export async function syncGoogleCalendar(userId: string): Promise<SyncSummary> {
 
     if (writeBacks.length) {
       const results = [];
+      let reconnect: GoogleCalendarError | null = null;
       for (const writeBack of writeBacks) {
         try {
           const patched = await patchEvent(token, writeBack.calendarId, writeBack.eventId, writeBack.patch);
@@ -217,10 +218,16 @@ export async function syncGoogleCalendar(userId: string): Promise<SyncSummary> {
             durationMinutes: writeBack.durationMinutes,
             durationDays: writeBack.durationDays,
           });
-          if (e instanceof GoogleCalendarError && e.code === "needs_connect") throw e;
+          // Access was revoked mid-sync: stop patching, but still record the
+          // results so far, then surface needs-connect below.
+          if (e instanceof GoogleCalendarError && e.code === "needs_connect") {
+            reconnect = e;
+            break;
+          }
         }
       }
       await callConvex(api.googleCalendar.recordWriteBacks, { secret, userId, results });
+      if (reconnect) throw reconnect;
     }
 
     return summary;
