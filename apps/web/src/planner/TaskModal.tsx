@@ -42,6 +42,7 @@ import {
   useTicker,
   useToday,
 } from "@/data/hooks";
+import { useGoogleTaskOrigin } from "@/data/google-calendar";
 import { Button, IconButton } from "@/ui/Button";
 import { LabelDot, TextInput } from "@/ui/controls";
 import { BeanCheckbox } from "@/ui/garden";
@@ -49,8 +50,6 @@ import { Icon } from "@/ui/Icon";
 import { Menu, MenuDivider, MenuHeading, MenuItem } from "@/ui/Menu";
 import { Modal } from "@/ui/Modal";
 import { Popover } from "@/ui/Popover";
-import { useQuery } from "convex/react";
-import { api } from "@convex/_generated/api";
 import { NotesEditor } from "./NotesEditor";
 import { DatePicker, EstimatePicker, LabelPicker, ListPicker, PRIORITIES, PriorityFlag, PriorityPicker } from "./pickers";
 import { RepeatPicker } from "./repeat-picker";
@@ -440,7 +439,7 @@ function GoogleOrigin({ taskId }: { taskId: string }) {
 }
 
 function GoogleOriginRow({ taskId }: { taskId: string }) {
-  const origin = useQuery(api.googleCalendar.taskOrigin, { taskClientId: taskId });
+  const origin = useGoogleTaskOrigin(taskId);
   const details = [origin?.calendarName, origin?.location, origin?.organizer ? `with ${origin.organizer}` : null].filter(Boolean);
   return (
     <Field icon={CalendarBlank} name="Google Calendar">

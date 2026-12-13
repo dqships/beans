@@ -4,7 +4,8 @@
     "jsx": "react-jsx",
     "types": ["node"],
     "paths": {
-      "@/*": ["../web/src/*"]
+      "@/*": ["../web/src/*"],
+      "@convex/*": ["../../convex/*"]
     }
   },
   "include": ["src/**/*.ts", "src/**/*.tsx", "scripts/**/*.ts", "remotion.config.ts"],

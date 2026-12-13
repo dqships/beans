@@ -1,5 +1,5 @@
 import { auth } from "@clerk/nextjs/server";
-import { syncGoogleCalendar, type SyncStatus } from "@/google-calendar/sync";
+import { syncGoogleCalendar, type SyncStatus } from "@/data/google-calendar-sync";
 
 /**
  * Runs one Google Calendar sync for the signed-in person. The planner calls

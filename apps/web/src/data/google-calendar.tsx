@@ -207,3 +207,17 @@ function ClerkGoogleCalendar({ children }: { children: ReactNode }) {
   );
   return <GoogleCalendarContext.Provider value={value}>{children}</GoogleCalendarContext.Provider>;
 }
+
+export interface GoogleTaskOrigin {
+  calendarName: string;
+  htmlLink: string | null;
+  location: string | null;
+  meetUrl: string | null;
+  organizer: string | null;
+  allDay: boolean;
+}
+
+/** Origin details for an imported task. Convex backend only; call from a component that only renders there. */
+export function useGoogleTaskOrigin(taskClientId: string): GoogleTaskOrigin | null | undefined {
+  return useQuery(api.googleCalendar.taskOrigin, { taskClientId });
+}

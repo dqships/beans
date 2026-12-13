@@ -12,7 +12,7 @@ import {
   GOOGLE_CALENDAR_SCOPES,
   type MappedGoogleEvent,
 } from "@beans/core";
-import { getEvent, listCalendars, listEvents, patchEvent, GoogleCalendarError, type GoogleCalendarListItem } from "./client";
+import { getEvent, listCalendars, listEvents, patchEvent, GoogleCalendarError, type GoogleCalendarListItem } from "@/google-calendar/client";
 
 /**
  * One Google Calendar sync for one person, run by
